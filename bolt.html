@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>MTB Bolt — Termékek</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body onload="betoltKartyak('termekDoboz', bringaLista)">
+    <div class="nav">
+      <div><strong>MTB Bolt</strong></div>
+      <div>
+        <a href="index.html">Kezdőlap</a>
+        <a href="bolt.html">Bolt</a>
+        <a href="kapcsolat.html">Kapcsolat</a>
+      </div>
+    </div>
+
+    <div class="tarolo">
+      <div class="kartya">
+        <h1 class="cim">Termékek</h1>
+        <p class="kicsi">
+          <em>Keressen biztosat, Suhanjon szabadon!</em>
+        </p>
+
+        <div class="sor" style="margin:10px 0">
+          <input
+            id="kereso"
+            type="text"
+            placeholder="Keresés név alapján (pl. XC)"
+          />
+
+          <button
+            class="gomb"
+            onclick="(function() {
+              var szo = document.getElementById('kereso').value;
+              var talalat = szo ? szuroBringaNevAlapjan(bringaLista, szo) : bringaLista;
+              betoltKartyak('termekDoboz', talalat);
+              felugroUzenet('jegyzet','Találatok száma: <b>' + talalat.length + '</b>');
+            })();"
+          >
+            Keresés
+          </button>
+
+          <button
+            class="gomb"
+            onclick="(function() {
+              var db = szamolAkciosDarab(bringaLista);
+              var max = legdragabbBringa(bringaLista);
+              var maxSzoveg = max ? (max.nev + ' (' + max.ar.toLocaleString('hu-HU') + ' Ft)') : 'nincs';
+              felugroUzenet('jegyzet','Akciós: <b>' + db + '</b> | Legdrágább: <b>' + maxSzoveg + '</b>');
+            })();"
+          >
+            Statisztika
+          </button>
+        </div>
+
+        <div id="termekDoboz"></div>
+      </div>
+    </div>
+
+    <div id="jegyzet" class="jegyzet"></div>
+
+    <div class="lablec">
+      © Fenyvesi Zalán — Projektmunka
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
